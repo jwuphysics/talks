@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manifolds and Mechanisms in Astrophysics, John F Wu, Interp4Discovery 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div class="stage">
+<section class="slide s-title" data-act="0">
+  <div class="motif" data-fig="spin"></div>
+  <h1>Manifolds and Mechanisms<br>in Astrophysics</h1>
+  <div class="who"><b>John F Wu</b> &nbsp;STScI/JHU</div>
+  <div class="foot l">NeurIPS 2026 Interp4Discovery</div>
+  <div class="foot r">2026-12-12</div>
+</section>
+<section class="slide black" data-act="I" style="padding:0">
+  <div class="fig"><div data-fig="placeholder" data-video-url="https://www.tng-project.org/movies/tng/tng50_single_galaxy_formation_g1_1080p.mp4" data-label="IllustrisTNG simulation"></div>
+    <div class="vlabel" style="left:12px;width:482px">dark matter</div>
+    <div class="vlabel" style="left:1354px;width:271px">stars</div>
+    <div class="vlabel" style="left:1634px;width:271px">gas</div>
+  </div>
+</section>
+<section class="slide" data-act="I">
+  <h2><span class="t" data-on="0">Galaxy growth is mostly dictated by star formation</span><span class="t" data-on="1-">Those stars produce heavy elements, or “metals”</span></h2>
+  <div class="fig"><div data-fig="histories" data-mode="grow"></div></div>
+</section>
+<section class="slide" data-act="I">
+  <h2><span class="t" data-on="0">But we can’t watch galaxies grow over cosmic time!</span><span class="t" data-on="1-">Instead we infer physical properties from observations</span></h2>
+  <div class="fig"><div data-fig="histories" data-mode="infer"></div></div>
+</section>
+<section class="slide" data-act="I">
+  <h2><span class="t" data-on="0">Mass and metallicity should be physically correlated!</span><span class="t" data-on="1-">Galaxy surveys <em>confirmed</em> this physical picture</span></h2>
+  <div class="fig"><div data-fig="mzr-pair"></div></div>
+  <footer class="credit"><span data-on="1-">SDSS DR7, MPA-JHU; O3N2 metallicities (Pettini &amp; Pagel 04)</span></footer>
+  <footer class="cite"><span data-on="1-">Tremonti+ 04</span></footer>
+</section>
+<section class="slide" data-act="I">
+  <h2>But what about galaxies’ beautiful and diverse appearances?</h2>
+  <div class="fig"><div data-fig="roman-grid" data-alt="ls"></div></div>
+  <footer class="credit"><span data-on="0">Roman Space Telescope; F106, F129, F158</span><span data-on="1-">same galaxies from the ground: DESI Legacy Imaging Surveys DR11; g, r, z</span></footer>
+</section>
+<section class="slide" data-act="I">
+  <h2>Galaxy morphology is also shaped by the same physics!</h2>
+  <div class="fig"><div data-fig="manifold" data-states="mzr+cut" data-key="off"></div></div>
+  <footer class="credit">SDSS DR7, MPA-JHU; images: Legacy Survey viewer</footer>
+</section>
+<section class="slide" data-act="I">
+  <h2>So galaxy images can <em>directly</em> predict physical properties!</h2>
+  <div class="fig"><div data-fig="predict-one"></div></div>
+  <footer class="cite"><b>Wu</b> &amp; Boada 19; <b>Wu</b> 20; Holwerda, <b>Wu</b>+ 21</footer>
+</section>
+<section class="slide" data-act="I">
+  <h2>These are all projections of the <b>Galaxy Manifold</b></h2>
+  <div class="fig"><div data-fig="manifold" data-states="mzr+rel,mzr+cut,mzr+rel,d3,sfms+rel,sfms+cut,d3"></div>
+    <div style="position:absolute;right:0;top:0;width:240px"><img data-img="qr-galaxy-manifold" style="display:block;width:240px;border:2px solid #fff"><svg viewBox="0 0 240 30" width="240" height="30" style="display:block;margin-top:8px"><text x="0" y="22" font-size="22" fill="#B7B7B7" textLength="240" lengthAdjust="spacingAndGlyphs">galaxy-manifold.github.io</text></svg></div>
+  </div>
+  <footer class="credit">SDSS DR7, MPA-JHU, Pettini &amp; Pagel 04; images: Legacy Survey viewer</footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>What do these neural networks learn?</h2>
+  <div class="fig"><div data-fig="encoder"></div></div>
+  <footer class="cite"><b>Wu</b> &amp; Boada 19</footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>Early gradient-based methods support our physical intuitions</h2>
+  <div class="fig pubcol">
+    <img data-img="pub-w20-gradcam-8056">
+    <img data-img="pub-w20-gradcam-221013">
+  </div>
+  <footer class="cite"><b>Wu</b> 20</footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>SAEs are good for <em>categorically</em> different objects…</h2>
+  <div class="fig" style="display:flex;align-items:center;justify-content:center"><img data-img="euclid-sae-right" style="width:100%;height:100%;object-fit:contain"></div>
+  <footer class="cite"><b>Wu</b> &amp; Walmsley 25</footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>But for galaxies, sparse features can simply <em>tile</em> the manifold!</h2>
+  <div class="fig">
+    <div style="position:absolute;inset:0"><div data-fig="manifold" data-states="mzr,mzr+tiles" data-key="off" style="position:absolute;inset:0"></div></div>
+  </div>
+  <footer class="cite"><span data-on="1-">see e.g. Bhalla+ 26, Michaud+ 26</span></footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>We can train models that are <em>sparse by design</em></h2>
+  <div class="fig"><div data-fig="sfnet"></div>
+  </div>
+  <footer class="cite"><b>Wu</b> 25</footer>
+</section>
+<section class="slide" data-act="II">
+  <h2>So what are the mechanisms at work?</h2>
+  <div class="fig">
+    <div data-on="1-" style="position:absolute;inset:0"><div data-fig="equation" style="position:absolute;inset:0"></div></div>
+  </div>
+  <footer class="cite"><span data-on="1-"><b>Wu</b> 25</span></footer>
+</section>
+<section class="slide" data-act="III">
+  <h2><span class="t" data-on="0">Galaxies mostly live on simple scaling laws</span><span class="t" data-on="1">And <em>dark matter</em> + a few prescriptions describe that very well!</span><span class="t" data-on="2-">But we don’t know <em>everything</em> inside these networks…</span></h2>
+  <div class="fig">
+    <div data-on="0" style="position:absolute;inset:0"><div data-fig="manifold" data-states="d3" style="position:absolute;inset:0"></div></div>
+    <div data-on="1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img data-img="pub-n20-framework" style="height:90%;max-width:100%;object-fit:contain"></div>
+    <div data-on="2-" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img data-img="pub-duraphe26" style="max-height:100%;max-width:100%;object-fit:contain;border:2px solid #fff"></div>
+  </div>
+  <footer class="credit"><span data-on="0">SDSS DR7, MPA-JHU</span></footer>
+  <footer class="cite"><span data-on="1" style="font-size:20px">Kauffmann+ 93; Somerville &amp; Primack 99; Cole+ 00; Kravtsov+ 04; Croton+ 06; Conroy &amp; Wechsler 09; Behroozi+ 13; Moster+ 18; Wechsler &amp; Tinker 18; Behroozi+ 19; Nadler+ 20</span><span data-on="2-">Duraphe+ 26 (NeurIPS Interp4Discovery)</span></footer>
+</section>
+<section class="slide" data-act="III">
+  <h2>For galaxies, simple scaling laws are all you need</h2>
+  <div class="fig"><div data-fig="manifold" data-states="mzr,mzr+cut,mzr+cut" data-key="off"></div>
+    <div class="interrupt" data-on="2-">So… when does scientific discovery most<br>benefit from <em>mechanistic</em> interpretability?</div>
+  </div>
+  <footer class="credit">SDSS DR7, MPA-JHU; images: Legacy Survey viewer</footer>
+</section>
+<section class="slide" data-act="III">
+  <h2>When your data distribution is multimodal</h2>
+  <div class="fig">
+    <div style="position:absolute;inset:0"><div data-fig="imagenet" style="position:absolute;inset:0"></div></div>
+  </div>
+  <footer class="credit">images: ImageNet</footer>
+</section>
+<section class="slide" data-act="III">
+  <h2><span class="t" data-on="0">In everyday life, discovering a new modality is called <em>Tuesday</em></span><span class="t" data-on="1-">In astrophysics, discovering a new modality is called <em>Tenure</em></span></h2>
+  <div class="fig">
+    <div data-on="0" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img data-img="pub-wang00-fig5" style="height:100%;max-width:100%;object-fit:contain;filter:invert(1)"></div>
+    <div data-on="1-" style="position:absolute;inset:0"><div data-fig="bimodal" style="position:absolute;inset:0"></div></div>
+  </div>
+  <footer class="credit"><span data-on="1-">SDSS DR7, MPA-JHU</span></footer>
+  <footer class="cite"><span data-on="0">Wang+ 00, IEEE</span><span data-on="1-">h/t Josh Peek</span></footer>
+</section>
+<section class="slide" data-act="III">
+  <h2>When coarse-graining fails</h2>
+  <div class="fig">
+    <div data-on="1-3" style="position:absolute;inset:0"><div data-fig="embed" data-offset="0" style="position:absolute;inset:0"></div></div>
+    <div data-on="4-" style="position:absolute;inset:0"><div data-fig="dna" data-offset="4" style="position:absolute;inset:0"></div></div>
+  </div>
+</section>
+<section class="slide" data-act="III">
+  <h2>When your physical theory has scale breaks</h2>
+  <div class="fig">
+    <div data-on="0-3" style="position:absolute;inset:0"><div data-fig="mass-size" style="position:absolute;inset:0"></div></div>
+    <div data-on="4-" style="position:absolute;inset:0"><div data-fig="agn" data-offset="4" style="position:absolute;inset:0"></div></div>
+    <div class="interrupt" data-on="6-" style="left:83.5%;font-size:52px;padding:34px 46px">Cannot be resolved!</div>
+  </div>
+  <footer class="credit"><span data-on="0-3">SDSS DR7, MPA-JHU</span><span data-on="4-">image: NASA, ESA, B. Holwerda; illustration: NASA/JPL-Caltech</span></footer>
+  <footer class="cite"><span data-on="4-">Holwerda, <b>Wu</b>+ 21</span></footer>
+</section>
+<section class="slide s-summary" data-act="C">
+  <h3>Takeaways</h3>
+  <ol>
+    <li>Galaxies live on a <em>manifold</em> — simple scaling laws!</li>
+    <li>Interpretability methods for galaxy images reveal familiar physics, and small refinements</li>
+    <li>We should search for <em>complex mechanisms</em> in systems that can’t be coarse-grained, that are strongly multimodal, or that have many scale breaks</li>
+  </ol>
+  <div class="contact"><span>John F. Wu (STScI/JHU)</span><span>jwuphysics.github.io</span></div>
+</section>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>
